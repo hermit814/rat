@@ -10,7 +10,7 @@ struct xScene;
 typedef struct _xCounter : xBase
 {
     xCounterAsset* asset;
-    S16 count;
+    S32 count;
     U8 state;
     U8 pad;
 #if DEBUG || RELEASE
