@@ -5,7 +5,7 @@
 
 struct xCounterAsset : xBaseAsset
 {
-    S16 count;
+    S32 count;
 };
 
 #endif
