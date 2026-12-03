@@ -453,25 +453,7 @@ void xDebugReportAssertion(const char* sfile, S32 line, const char* func, const 
 
 void xDebug_assert2(const char* fmt, ...)
 {
-    va_list argp;
-    char buf1[512];
-    char buf2[512];
-    char pretty_buf[640];
-
-    sprintf(buf1, "%s(%d) : ASSERTION FAILED (%s) in %s\n", _assert2file, _assert2line, _assert2expr, _assert2func);
-    sprintf(pretty_buf,
-            "{c=ff00aa00}%s{~:c}({c=ff00aa00}%d{~:c}) : ASSERTION FAILED ({c=ffaaaa00}%s{~:c}) in {c=ff00aa00}%s{~:c}\n",
-            _assert2file, _assert2line, _assert2expr, _assert2func);
-
-    va_start(argp, fmt);
-    vsprintf(buf2, fmt, argp);
-    va_end(argp);
-
-    xDebugReportAssertion(_assert2file, _assert2line, _assert2func, _assert2expr, buf2);
-
-    gzAsyncRenderDisable = 1;
-    xDebugAssertScreen(buf1, buf2, pretty_buf);
-    gzAsyncRenderDisable = 0;
+    return;
 }
 
 static RwCamera* g_visass_cam;
@@ -495,42 +477,7 @@ S32 LetItSkip_and_LetItCrash;
 
 U32 xDebugBoing()
 {
-    if (gSoak || xglobals->skipAsserts || xglobals->dumpCutscene) {
-        return 0;
-    }
-    if (LetItSkip_and_LetItCrash) {
-        return 1;
-    }
-
-    iAsyncTerminate();
-
-    do {
-        xPadUpdateAllPads(0.0f);
-
-        if (!gInRenderLoop) {
-            RwCamera* cam = g_visass_cam;
-            if (cam) {
-                RwCameraBeginUpdate(cam);
-                basic_rect<F32> top, bot;
-                xColor bg;
-                top.assign(0.0f, 0.0f, 1.0f, s_visass_y[0]);
-                bot.assign(0.0f, s_visass_y[1], 1.0f, 1.0f);
-                bg.r = 32 + (S32)(32.0f * isin(0.0625f * gFrameCount));
-                bg.g = bg.b = 0;
-                bg.a = 255;
-                render_fill_rect(top, bg);
-                render_fill_rect(bot, bg);
-                RwCameraEndUpdate(cam);
-                RwCameraShowRaster(cam, NULL, 1);
-                gFrameCount++;
-            }
-        }
-    } while (!SkipButtonPressedAnyPad());
-
-    if (zPad::GetDebugPad()->Pressed(k_XPAD_B)) {
-        return 1;
-    }
-    return 0;
+    return;
 }
 #endif
 
