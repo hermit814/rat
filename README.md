@@ -19,14 +19,14 @@ See https://decomp.dev/api for an API overview.
 [Discord Badge]: https://img.shields.io/discord/829152115322257436?color=%237289DA&logo=discord&logoColor=%23FFFFFF
 [discord]: https://discord.gg/dVbGFdYU6A
 
-A work-in-progress decompilation of [Ratatouille (Jan 18, 2006 prototype)](https://hiddenpalace.org/Disney-Pixar_Ratatouille_(Jan_18,_2006_prototype)).
+A customized fork of the decompilation of [Ratatouille (Jan 18, 2006 prototype)](https://hiddenpalace.org/Disney-Pixar_Ratatouille_(Jan_18,_2006_prototype)).
 
 ![Progress treemap][treemap]
 
 This repository does **not** contain any game assets or assembly whatsoever. An existing copy of the game is required.
 
-Full disclosure: code matched before October 21, 2026 was decompiled by hand. Since then, the project has been
-AI-assisted: new code is decompiled with the help of an LLM, then reviewed and checked against the original binaries.
+Full disclosure: code matched before October 21, 2026 was decompiled by hand. Since then, the project was
+AI-assisted: new code was decompiled with the help of an LLM, then reviewed and checked against the original binaries.
 Matching code is byte-identical to the original, but names, types and source structure beyond what the binaries
 and their debug info prove may be guesses.
 
@@ -85,7 +85,7 @@ Building
 - Clone the repository:
 
   ```sh
-  git clone https://github.com/seilweiss/rat.git
+  git clone https://github.com/hermit814/rat.git
   ```
 
 - Using [Dolphin Emulator](https://dolphin-emu.org/), extract your game to `orig/RELSAB`.
@@ -136,3 +136,5 @@ Credits
 
 **[@bluisblu](https://github.com/bluisblu)** -
 Matching `iAnim.cpp`, cleaning up includes.
+**[@seilc]((https://github.com/seilc))** -
+For completing the original decomp.
