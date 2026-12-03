@@ -27,7 +27,7 @@ const char* get_asset_name(xCounterAsset* asset)
     const char* name = xSTAssetName(asset);
     if (name && *name != '\0') return name;
 
-    static char buffer[16];
+    static char buffer[32];
     sprintf(buffer, "0x%08X", asset->id);
     return buffer;
 }
